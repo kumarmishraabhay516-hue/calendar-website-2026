@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>2026 Calendar – Gift from Sarvesh Kumar Mishra</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-soft: #111111;
+      --bg-softer: #1b1b1b;
+      --text: #f5f5f5;
+      --muted: #a1a1a1;
+      --accent: #fbbf24; /* Gold */
+      --border: #2a2a2a;
+      --danger: #f97373;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --transition-fast: 0.18s ease-out;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1c1c1c 0, #050505 55%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1200px;
+      background: rgba(5, 5, 5, 0.96);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-year {
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .gift-info-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .gift-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .gift-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+    }
+
+    .gift-text {
+      font-size: 0.86rem;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 260px;
+    }
+
+    .gift-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.86rem;
+      max-width: 260px;
+    }
+
+    .icon-button {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(250, 250, 250, 0.03);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      cursor: pointer;
+      gap: 4px;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .icon-button span {
+      font-size: 0.9rem;
+    }
+
+    .icon-button:hover {
+      background: rgba(250, 250, 250, 0.07);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    main.layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      main.layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: radial-gradient(circle at top left, #1c1c1c 0, #080808 55%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.1), transparent 60%);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .panel-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .calendar-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-display {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-year {
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .nav-btn:hover {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn[disabled] {
+      opacity: 0.3;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .calendar-grid {
+      margin-top: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: rgba(15, 15, 15, 0.96);
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .calendar-header-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-name {
+      text-align: center;
+      padding: 6px 0;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .calendar-body {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-auto-rows: 40px;
+    }
+
+    .date-cell {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .date-cell:nth-child(7n) {
+      border-right: none;
+    }
+
+    .date-cell.empty {
+      background: rgba(12, 12, 12, 0.9);
+    }
+
+    .date-button {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 5px 0;
+      width: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast),
+        border-color var(--transition-fast), color var(--transition-fast);
+      font-size: 0.82rem;
+    }
+
+    .date-button:hover {
+      background: rgba(248, 250, 252, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .date-button.selected {
+      background: var(--accent);
+      color: #111827;
+      border-color: var(--accent);
+      font-weight: 600;
+      transform: translateY(-1px);
+    }
+
+    .date-button.has-todos::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+    }
+
+    .calendar-footer {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    .dot-accent {
+      background: var(--accent);
+    }
+
+    .selected-date-label {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .image-section {
+      margin-top: 6px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .image-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .photo-frame {
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 130px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 12px;
+      object-fit: contain;
+      filter: saturate(1.1);
+    }
+
+    .photo-placeholder {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .photo-placeholder strong {
+      color: var(--accent);
+    }
+
+    .image-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .image-controls label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .file-input {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .file-input::file-selector-button,
+    .file-input::-webkit-file-upload-button {
+      font-size: 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      padding: 4px 10px;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .todo-header {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .todo-date {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .todo-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .todo-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      outline: none;
+      transition: border-color var(--transition-fast),
+        background var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .todo-input::placeholder {
+      color: rgba(148, 163, 184, 0.8);
+    }
+
+    .todo-input:focus {
+      border-color: var(--accent);
+      background: #020617;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+
+    .btn-accent {
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #111827;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform var(--transition-fast),
+        box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .btn-accent:hover {
+      background: #facc15;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(251, 191, 36, 0.35);
+    }
+
+    .todo-list {
+      margin-top: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent;
+    }
+
+    .todo-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .todo-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .todo-list::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.6);
+      border-radius: 999px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(30, 41, 59, 0.8);
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .todo-item:hover {
+      border-color: var(--accent);
+      background: #020617;
+      transform: translateY(-1px);
+    }
+
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .todo-checkbox {
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .todo-text {
+      flex: 1;
+      word-wrap: break-word;
+    }
+
+    .todo-text.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .todo-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .todo-actions {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .btn-icon-small {
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--danger);
+      width: 22px;
+      height: 22px;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-icon-small:hover {
+      background: rgba(248, 113, 113, 0.12);
+      border-color: var(--danger);
+      transform: translateY(-1px);
+    }
+
+    .empty-state {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 7px;
+      margin-top: 4px;
+    }
+
+    .credit-accent {
+      color: var(--accent);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-block">
+        <div class="title">
+          Elegant 2026 Calendar
+          <span class="pill-year">India · 2026</span>
+        </div>
+        <div class="subtitle">A personalised calendar gift with photo & to-do support.</div>
+      </div>
+
+      <div class="gift-info-wrapper">
+        <div class="gift-label">Gifted by</div>
+        <div class="gift-info" id="giftInfo">
+          <span id="giftText" class="gift-text"></span>
+          <input
+            id="giftInput"
+            class="gift-input"
+            type="text"
+            style="display:none"
+          />
+          <button id="giftEditBtn" class="icon-button" type="button">
+            <span>✏️</span> Edit
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Calendar & Image Panel -->
+      <section class="panel">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div class="panel-title">Calendar · 2026</div>
+            <div class="chip">Black · White · Gold</div>
+          </div>
+
+          <div class="calendar-controls">
+            <div class="month-display">
+              <span id="monthName">January</span>
+              <span class="badge-year">2026</span>
+            </div>
+            <div class="nav-buttons">
+              <button id="prevMonth" class="nav-btn" type="button">&lt;</button>
+              <button id="nextMonth" class="nav-btn" type="button">&gt;</button>
+            </div>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="calendar-header-row" id="calendarHeader">
+              <!-- Day names -->
+            </div>
+            <div class="calendar-body" id="calendarBody">
+              <!-- Dates -->
+            </div>
+          </div>
+
+          <div class="calendar-footer">
+            <div class="legend">
+              <div class="legend-item">
+                <span class="dot dot-accent"></span>
+                <span>Has To-Dos</span>
+              </div>
+            </div>
+            <div>
+              Selected Date:
+              <span class="selected-date-label" id="selectedDateLabel"></span>
+            </div>
+          </div>
+
+          <div class="image-section">
+            <div class="photo-frame">
+              <img id="monthImage" alt="Month image" style="display:none" />
+              <div id="photoPlaceholder" class="photo-placeholder">
+                <strong>No image yet.</strong><br />
+                Upload a photo for this month (e.g. family, office or LIC branding).
+              </div>
+            </div>
+            <div class="image-controls">
+              <label for="imageInput">
+                Attach / change image for:
+                <strong id="imageMonthLabel">January 2026</strong>
+              </label>
+              <input
+                id="imageInput"
+                class="file-input"
+                type="file"
+                accept="image/*"
+              />
+              <div class="hint">
+                Hint: Images are stored in your browser only (via localStorage).
+                You can change them anytime.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- To-Do Panel -->
+      <section class="panel">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div class="panel-title">To-Do · Per Day</div>
+            <div class="chip">Focus · Tasks · Notes</div>
+          </div>
+
+          <div class="todo-header">
+            <div class="todo-date" id="todoDateLabel"></div>
+            <div class="hint">
+              Create tasks for the selected date — perfect for reminders,
+              LIC meetings, personal notes and more.
+            </div>
+          </div>
+
+          <div class="todo-input-row">
+            <input
+              id="todoInput"
+              class="todo-input"
+              type="text"
+              placeholder="Add a task for this date…"
+            />
+            <button id="addTodoBtn" class="btn-accent" type="button">Add</button>
+          </div>
+
+          <div class="todo-list" id="todoList"></div>
+
+          <div class="empty-state" id="emptyState">
+            No tasks yet for this date. Start by adding one above.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        Designed as a personalised gift from
+        <span class="credit-accent">Sarvesh Kumar Mishra, L.I.C of India</span>.
+      </div>
+      <div>Calendar year fixed to 2026 · All data stays in your browser.</div>
+    </footer>
+  </div>
+
+  <script>
+    const YEAR = 2026;
+    const MONTH_NAMES = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    const monthNameEl = document.getElementById("monthName");
+    const calendarHeaderEl = document.getElementById("calendarHeader");
+    const calendarBodyEl = document.getElementById("calendarBody");
+    const prevMonthBtn = document.getElementById("prevMonth");
+    const nextMonthBtn = document.getElementById("nextMonth");
+    const selectedDateLabelEl = document.getElementById("selectedDateLabel");
+
+    const monthImageEl = document.getElementById("monthImage");
+    const photoPlaceholderEl = document.getElementById("photoPlaceholder");
+    const imageInputEl = document.getElementById("imageInput");
+    const imageMonthLabelEl = document.getElementById("imageMonthLabel");
+
+    const todoDateLabelEl = document.getElementById("todoDateLabel");
+    const todoInputEl = document.getElementById("todoInput");
+    const addTodoBtn = document.getElementById("addTodoBtn");
+    const todoListEl = document.getElementById("todoList");
+    const emptyStateEl = document.getElementById("emptyState");
+
+    const giftTextEl = document.getElementById("giftText");
+    const giftInputEl = document.getElementById("giftInput");
+    const giftEditBtn = document.getElementById("giftEditBtn");
+
+    let currentMonthIndex = 0;
+    let selectedDate = new Date(YEAR, 0, 1);
+    let todos = {};
+
+    const STORAGE_KEY_TODOS = "calendar2026_todos";
+    const STORAGE_KEY_GIFT = "calendar2026_giftDetails";
+    const STORAGE_KEY_IMAGE_PREFIX = "calendar2026_image_month_";
+
+    function loadTodosFromStorage() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY_TODOS);
+        todos = data ? JSON.parse(data) : {};
+      } catch (e) {
+        todos = {};
+      }
+    }
+
+    function saveTodosToStorage() {
+      localStorage.setItem(STORAGE_KEY_TODOS, JSON.stringify(todos));
+    }
+
+    function loadGiftFromStorage() {
+      const defaultGift =
+        "Gift from SARVESH KUMAR MISHRA · L.I.C OF INDIA";
+      const stored = localStorage.getItem(STORAGE_KEY_GIFT);
+      return stored || defaultGift;
+    }
+
+    function saveGiftToStorage(text) {
+      localStorage.setItem(STORAGE_KEY_GIFT, text);
+    }
+
+    function loadMonthImageFromStorage(monthIndex) {
+      const key = STORAGE_KEY_IMAGE_PREFIX + monthIndex;
+      return localStorage.getItem(key);
+    }
+
+    function saveMonthImageToStorage(monthIndex, dataUrl) {
+      const key = STORAGE_KEY_IMAGE_PREFIX + monthIndex;
+      localStorage.setItem(key, dataUrl);
+    }
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateHuman(date) {
+      const day = date.getDate();
+      const month = MONTH_NAMES[date.getMonth()];
+      const suffix =
+        day === 1 ? "st" :
+        day === 2 ? "nd" :
+        day === 3 ? "rd" :
+        "th";
+      return `${day}${suffix} ${month} ${date.getFullYear()}`;
+    }
+
+    function initGiftDetails() {
+      const giftText = loadGiftFromStorage();
+      giftTextEl.textContent = giftText;
+      giftInputEl.value = giftText;
+
+      let editing = false;
+
+      giftEditBtn.addEventListener("click", () => {
+        editing = !editing;
+        if (editing) {
+          giftTextEl.style.display = "none";
+          giftInputEl.style.display = "inline-block";
+          giftInputEl.focus();
+          giftInputEl.select();
+          giftEditBtn.innerHTML = "<span>💾</span> Save";
+        } else {
+          const newText = giftInputEl.value.trim() || loadGiftFromStorage();
+          giftTextEl.textContent = newText;
+          saveGiftToStorage(newText);
+          giftTextEl.style.display = "inline";
+          giftInputEl.style.display = "none";
+          giftEditBtn.innerHTML = "<span>✏️</span> Edit";
+        }
+      });
+
+      giftInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          giftEditBtn.click();
+        }
+      });
+    }
+
+    function renderDayHeader() {
+      calendarHeaderEl.innerHTML = "";
+      DAY_NAMES.forEach((name) => {
+        const div = document.createElement("div");
+        div.className = "day-name";
+        div.textContent = name;
+        calendarHeaderEl.appendChild(div);
+      });
+    }
+
+    function dateHasTodos(dateKey) {
+      return Array.isArray(todos[dateKey]) && todos[dateKey].length > 0;
+    }
+
+    function renderCalendar() {
+      monthNameEl.textContent = MONTH_NAMES[currentMonthIndex];
+      imageMonthLabelEl.textContent =
+        `${MONTH_NAMES[currentMonthIndex]} ${YEAR}`;
+
+      prevMonthBtn.disabled = currentMonthIndex === 0;
+      nextMonthBtn.disabled = currentMonthIndex === 11;
+
+      calendarBodyEl.innerHTML = "";
+
+      const firstDay = new Date(YEAR, currentMonthIndex, 1);
+      const startingWeekday = firstDay.getDay();
+      const daysInMonth = new Date(YEAR, currentMonthIndex + 1, 0).getDate();
+
+      for (let i = 0; i < startingWeekday; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "date-cell empty";
+        calendarBodyEl.appendChild(emptyCell);
+      }
+
+      const selectedKey = formatDateKey(selectedDate);
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateCell = document.createElement("div");
+        dateCell.className = "date-cell";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "date-button";
+        btn.textContent = day;
+
+        const thisDate = new Date(YEAR, currentMonthIndex, day);
+        const thisKey = formatDateKey(thisDate);
+
+        if (thisKey === selectedKey) {
+          btn.classList.add("selected");
+        }
+        if (dateHasTodos(thisKey)) {
+          btn.classList.add("has-todos");
+        }
+
+        btn.addEventListener("click", () => {
+          selectedDate = thisDate;
+          updateSelectedDateLabels();
+          renderCalendar();
+          renderTodosForSelectedDate();
+        });
+
+        dateCell.appendChild(btn);
+        calendarBodyEl.appendChild(dateCell);
+      }
+
+      updateMonthImage();
+    }
+
+    function updateSelectedDateLabels() {
+      const text = formatDateHuman(selectedDate);
+      selectedDateLabelEl.textContent = text;
+      todoDateLabelEl.textContent = text;
+    }
+
+    function updateMonthImage() {
+      const storedImage = loadMonthImageFromStorage(currentMonthIndex);
+
+      if (storedImage) {
+        monthImageEl.src = storedImage;
+        monthImageEl.style.display = "block";
+        photoPlaceholderEl.style.display = "none";
+      } else {
+        monthImageEl.style.display = "none";
+        photoPlaceholderEl.style.display = "block";
+      }
+    }
+
+    function initImageUpload() {
+      imageInputEl.addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const dataUrl = e.target.result;
+          saveMonthImageToStorage(currentMonthIndex, dataUrl);
+          updateMonthImage();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderTodosForSelectedDate() {
+      const key = formatDateKey(selectedDate);
+      const items = todos[key] || [];
+
+      todoListEl.innerHTML = "";
+
+      if (items.length === 0) {
+        emptyStateEl.style.display = "block";
+        return;
+      }
+
+      emptyStateEl.style.display = "none";
+
+      items.forEach((item) => {
+        const itemEl = document.createElement("div");
+        itemEl.className = "todo-item";
+
+        const leftEl = document.createElement("div");
+        leftEl.className = "todo-left";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "todo-checkbox";
+        checkbox.checked = item.done;
+        checkbox.addEventListener("change", () => {
+          item.done = checkbox.checked;
+          if (item.done) {
+            textEl.classList.add("done");
+          } else {
+            textEl.classList.remove("done");
+          }
+          saveTodosToStorage();
+          renderCalendar();
+        });
+
+        const textEl = document.createElement("div");
+        textEl.className = "todo-text";
+        if (item.done) {
+          textEl.classList.add("done");
+        }
+        textEl.textContent = item.text;
+
+        leftEl.appendChild(checkbox);
+        leftEl.appendChild(textEl);
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "todo-meta";
+        const createdDate = new Date(item.createdAt);
+        metaEl.textContent = createdDate.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+        const actionsEl = document.createElement("div");
+        actionsEl.className = "todo-actions";
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "btn-icon-small";
+        deleteBtn.textContent = "✕";
+        deleteBtn.title = "Delete task";
+        deleteBtn.addEventListener("click", () => {
+          const filtered = (todos[key] || []).filter((t) => t.id !== item.id);
+          if (filtered.length === 0) {
+            delete todos[key];
+          } else {
+            todos[key] = filtered;
+          }
+          saveTodosToStorage();
+          renderTodosForSelectedDate();
+          renderCalendar();
+        });
+
+        actionsEl.appendChild(deleteBtn);
+
+        itemEl.appendChild(leftEl);
+        itemEl.appendChild(metaEl);
+        itemEl.appendChild(actionsEl);
+
+        todoListEl.appendChild(itemEl);
+      });
+    }
+
+    function addTodoForSelectedDate(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+
+      const key = formatDateKey(selectedDate);
+      if (!Array.isArray(todos[key])) {
+        todos[key] = [];
+      }
+
+      todos[key].push({
+        id: Date.now().toString(36),
+        text: trimmed,
+        done: false,
+        createdAt: new Date().toISOString(),
+      });
+
+      saveTodosToStorage();
+      todoInputEl.value = "";
+      renderTodosForSelectedDate();
+      renderCalendar();
+    }
+
+    function initTodoActions() {
+      addTodoBtn.addEventListener("click", () => {
+        addTodoForSelectedDate(todoInputEl.value);
+      });
+
+      todoInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addTodoForSelectedDate(todoInputEl.value);
+        }
+      });
+    }
+
+    function initMonthNavigation() {
+      prevMonthBtn.addEventListener("click", () => {
+        if (currentMonthIndex > 0) {
+          currentMonthIndex--;
+          const day = selectedDate.getDate();
+          selectedDate = new Date(
+            YEAR,
+            currentMonthIndex,
+            Math.min(day, new Date(YEAR, currentMonthIndex + 1, 0).getDate())
+          );
+          updateSelectedDateLabels();
+          renderCalendar();
+          renderTodosForSelectedDate();
+        }
+      });
+
+      nextMonthBtn.addEventListener("click", () => {
+        if (currentMonthIndex < 11) {
+          currentMonthIndex++;
+          const day = selectedDate.getDate();
+          selectedDate = new Date(
+            YEAR,
+            currentMonthIndex,
+            Math.min(day, new Date(YEAR, currentMonthIndex + 1, 0).getDate())
+          );
+          updateSelectedDateLabels();
+          renderCalendar();
+          renderTodosForSelectedDate();
+        }
+      });
+    }
+
+    function init() {
+      currentMonthIndex = 0;
+      selectedDate = new Date(YEAR, 0, 1);
+
+      loadTodosFromStorage();
+      initGiftDetails();
+      initImageUpload();
+      initTodoActions();
+      initMonthNavigation();
+
+      renderDayHeader();
+      updateSelectedDateLabels();
+      renderCalendar();
+      renderTodosForSelectedDate();
+    }
+
+    init();
+  </script>
+</body>
+</html>
